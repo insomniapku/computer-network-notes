@@ -1,0 +1,121 @@
+{
+  "verified_date_beijing": "2026-11-23",
+  "term": "2026 年秋",
+  "course_id": "_104128_1",
+  "base_commit": "46cddfc4eca7e34889b1e98a45b71cea72014787",
+  "source_decks": 2,
+  "source_pages": 187,
+  "recreated_diagrams": 5,
+  "original_courseware_published": false,
+  "sources": [
+    {
+      "title": "第四讲_网络层（5）网络层增强技术",
+      "content_id": "_1730027_1",
+      "cover": "计算机网络-2026年秋 网络层（5）网络层增强技术",
+      "format": "PPTX",
+      "source_bytes": 3239939,
+      "source_sha256": "6d4f4396040b541384134c150ce827b8d1d7b0903393ac714c8a5cbf2bd6fb00",
+      "source_pages": 72,
+      "note": "15-网络层-网络层增强技术.md",
+      "coverage": [
+        {
+          "slides": [
+            1,
+            2
+          ],
+          "topic": "概览"
+        },
+        {
+          "slides": [
+            3,
+            19
+          ],
+          "topic": "IPv6"
+        },
+        {
+          "slides": [
+            20,
+            31
+          ],
+          "topic": "虚电路"
+        },
+        {
+          "slides": [
+            32,
+            41
+          ],
+          "topic": "MPLS"
+        },
+        {
+          "slides": [
+            42,
+            48
+          ],
+          "topic": "VPN"
+        },
+        {
+          "slides": [
+            49,
+            65
+          ],
+          "topic": "QoS"
+        },
+        {
+          "slides": [
+            66,
+            72
+          ],
+          "topic": "SR/SRv6 与小结"
+        }
+      ]
+    },
+    {
+      "title": "第五讲_链路层（1）成帧、差错检测、访问控制",
+      "content_id": "_1730230_1",
+      "cover": "计算机网络-2026年秋 数据链路层（1）基本技术",
+      "format": "PPTX",
+      "source_bytes": 5876415,
+      "source_sha256": "751bc2dc2487b6c2af043ee26bcf095ff7d5058c92d56016a1886d80b7b5b6b0",
+      "source_pages": 115,
+      "note": "16-链路层-成帧差错检测与访问控制.md",
+      "coverage": [
+        {
+          "slides": [
+            1,
+            9
+          ],
+          "topic": "概览"
+        },
+        {
+          "slides": [
+            10,
+            22
+          ],
+          "topic": "成帧"
+        },
+        {
+          "slides": [
+            23,
+            56
+          ],
+          "topic": "差错检测与前向纠错"
+        },
+        {
+          "slides": [
+            57,
+            114
+          ],
+          "topic": "介质访问控制"
+        },
+        {
+          "slides": [
+            115,
+            115
+          ],
+          "topic": "小结"
+        }
+      ]
+    }
+  ],
+  "method": "按课件逐页提取可读文字与可核对讲者备注，合并重复页，推导重算。图为重画示意，不发布原课件或整页图；未把不可核对位图当作公式来源。"
+}
