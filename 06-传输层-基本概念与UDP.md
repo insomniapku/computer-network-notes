@@ -289,3 +289,5 @@ uint16_t internet_checksum(const uint8_t *buf, size_t len)
 | 29 | 内容已合并；教材阅读范围为第 3.1、3.2、3.3 节 |
 
 第 1、2、18 页为封面或目录，其余总结性重复内容并入相应主题。
+
+[分讲练习](review/分讲练习.md)第 8 题 · [逐题解析](review/分讲练习解析.md)

@@ -266,3 +266,5 @@ cookie 的主要属性包括名称/值、Domain、Path、Expires/Max-Age，以�
 ## 9. 本章小结
 
 应用层以进程和 socket 为实体，在 TCP/UDP 之上定义消息语义和处理流程。Web 用 URL 定位对象，HTTP 以无状态请求—响应方式传输对象，并通过持久连接、多路复用、缓存、cookie、TLS 和认证补足性能、状态与安全需求。
+
+[分讲练习](review/分讲练习.md)第 3、4 题 · [逐题解析](review/分讲练习解析.md)

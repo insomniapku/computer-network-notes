@@ -329,3 +329,5 @@ flowchart TD
 - 教学网课程：_104128_1；内容项：_1727804_1；资源：13579528_1。
 - [本轮来源、版本和校验记录](sources/network-update-2026-11-11.json)。
 - 课件延伸阅读：*The road to SDN: an intellectual history of programmable networks*，ACM SIGCOMM CCR 2014；*P4: programming protocol-independent packet processors*，ACM SIGCOMM CCR 2014。本轮未阅读全文，不以此补写论文实验结论。
+
+[分讲练习](review/分讲练习.md)第 15 题 · [逐题解析](review/分讲练习解析.md)
