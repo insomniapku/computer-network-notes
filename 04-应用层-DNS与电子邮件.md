@@ -181,6 +181,47 @@ p2e52ae45.dip0.t-ipconnect.de. 86400 IN A 46.82.174.69
 www.cs.vu.nl. 60 IN CNAME papac022.vu.nl.
 ```
 
+### 5.4 课件第 29 页的十个箭头从哪个实体发出
+
+把课件的 y.abc.com 换成保留的文档域名 www.example.test，保留递归转发器 L1、顶部递归服务器 L2 与根/TLD/权威三层。假设 L1、L2 没有相关缓存，客户端向 L1 希望递归。一次查询会经历如下交换：
+
+| 序号 | 方向 | 查询或回答承载什么 |
+| ---: | --- | --- |
+| 1 | 客户端 → L1 | QNAME=www.example.test，QTYPE=A，RD=1 |
+| 2 | L1 → L2 | 同一个问题，请上级递归解决 |
+| 3 | L2 → 根 | 迭代问原始名字 |
+| 4 | 根 → L2 | Authority 给 test 的 NS，必要的 Additional 记录给服务器地址 |
+| 5 | L2 → test TLD | 仍问原始名字 |
+| 6 | TLD → L2 | 给出 example.test 的委派以及必要地址 |
+| 7 | L2 → example.test 权威 | 查询 www.example.test 的 A |
+| 8 | 权威 → L2 | Answer 给记录，权威回答可标 AA |
+| 9 | L2 → L1 | 以递归结果回答，并可缓存已接收的记录 |
+| 10 | L1 → 客户端 | 把结果返回该次请求的事务 |
+
+课件图上递归方向的箭头先一直向上，原先的查询在等最终结果；迭代中的三次查询都由 L2 发起，它收到转介后自行联系下一级。根和 TLD 返回的是到下一站的线索，答案区可以为空。RD 表请求，RA 表响应方是否支持递归，AA 表权威性，三个标志含义分别独立。L1 给客户端回包通常是递归结果，即便它从权威处得到过数据。事务 ID 用于配对对应跳的请求与响应，代理继续发查询时可以选择另一个 ID。
+
+若某次委派的 NS 名称就是 ns1.example.test，它处在被委派区内，解析这个 NS 的地址和找到这个区相互依赖。父区转介里附带的 glue 提供引导地址。附加区中的记录来源、用途和可信范围应按委派关系判断，题目不能把其中的任意 A 记录充当原问题的答案。
+
+### 5.5 一条 CNAME 和一条 A 不共享 TTL
+
+同一递归服务器在 $t=0$ 获取：
+
+| 名称 | TYPE | RDATA | TTL |
+| --- | --- | --- | ---: |
+| www.example.test | CNAME | front.example.test | 120 s |
+| front.example.test | A | 192.0.2.80 | 300 s |
+| example.test | NS | ns1.example.test | 600 s |
+| ns1.example.test | A（委派使用的引导地址） | 192.0.2.53 | 600 s |
+
+在权威记录保持不变且缓存未清理的假设下：
+
+- $t=50$，可从缓存回答 CNAME 与 A，剩余 TTL 分别为 70 和 250 秒。
+- $t=130$，别名过期，需要重取 CNAME；已有委派和引导地址仍可用，无须再问根。若 CNAME 仍指向 front，新查询不必同时重取尚未过期的 front A。若权威响应中也附带并允许缓存新的 A，A 的年龄会随这次收到的记录更新，具体看响应。
+- $t=310$ 若查 front 的 A，而仍使用 $t=0$ 的记录，会重新向权威查询；缓存一次命中不会把 TTL 重置为原始值。
+- 若返回不存在整个名字，常见 RCODE 为 NXDOMAIN；若名字存在却无所问类型，可能是 NOERROR 且无该类型答案。两类负缓存都需要看否定响应携带的区信息和有效期，不能随意永久记录为空。
+
+常规 DNS 查询先用 UDP，若响应 TC=1 表示截断，客户端可重新用 TCP 获得完整回答。组装报文时通常查询区 QTYPE 决定这一问要解析什么，MX 的 RDATA 含优先值和邮件主机名，邮件代理还得拿此名称的地址记录。
+
 ## 6. DNS 缓存与安全
 
 递归服务器和主机缓存最近查询的记录，以及根/TLD 转介信息。缓存可以缩短时延、减少根服务器负荷和 DNS 报文数量。每条记录按 TTL 过期：TTL 较长减少查询开销，但地址变化传播更慢；TTL 较短提高新鲜度，但增加负荷。课件以约 48 小时作为传统示例，并非所有记录的固定值。
@@ -280,6 +321,52 @@ S: 221 closing connection
 - `SIZE`：发送前检查消息大小；
 - `STARTTLS`：升级到 TLS 安全传输；
 - `UTF8SMTP`：国际化地址。
+
+### 9.1 邮件的信封、内容、附件与邮箱（第 46–60 页）
+
+Alice 给 Bob 发一封带附件的邮件，Bob 还把另一个收件地址设为抄送。用户界面的 To/Cc 会出现在邮件头中，这属于消息内容。真正拿给这一跳 SMTP 来投递的名单由 RCPT TO 表示。把 Bcc 收件人放进 SMTP 信封但省去内容的 Bcc 行，可让其他读者看不到该字段。退信通常使用信封上的反向路径，消息内 From 是阅读界面显示的作者字段。对于同一域的多个收件人，一次 SMTP 会话可逐个提交 RCPT，服务器可以分别接受或拒绝。
+
+| 关口 | 输入 | 服务器做什么 | 失败落在哪一层 |
+| --- | --- | --- | --- |
+| 用户代理提交 | Alice 组好的邮件内容与收件人 | 提交给 Alice 的邮件服务器，加入出站队列 | 用户与提交服务器之间 |
+| 选对方接收机 | Bob 的收件域 | 查 MX，按优先级选择候选，解析其地址 | DNS/投递路由 |
+| SMTP 握手和信封 | 邮件发送方、每个收件方 | 逐项返回接受、临时失败或永久失败 | 连接或 SMTP 事务 |
+| DATA | 邮件头、空行、正文和附件编码 | 收完整内容后给最终接收状态 | 整封邮件提交 |
+| 最终交付 | Bob 邮箱中的消息 | Bob 用 POP3、IMAP 或 Webmail 访问 | 邮箱访问服务 |
+
+教学用短会话如下，省略了认证及附件内容。SMTP 的 DATA 结束标记是一行单独的点。服务器回复 354 只是同意开始接收数据，最终 250 才表示本跳接受了该消息。
+
+~~~text
+S: 220 mx.example.test
+C: EHLO submit.example.test
+S: 250 mx.example.test
+C: MAIL FROM:<alice@example.test>
+S: 250 OK
+C: RCPT TO:<bob@example.test>
+S: 250 OK
+C: DATA
+S: 354 End data with a single dot
+C: From: Alice <alice@example.test>
+C: To: Bob <bob@example.test>
+C: Subject: Handout
+C: MIME-Version: 1.0
+C: Content-Type: multipart/mixed; boundary="course-part"
+C:
+C: --course-part
+C: Content-Type: text/plain; charset=UTF-8
+C:
+C: See the handout.
+C: --course-part
+C: Content-Type: application/octet-stream
+C: Content-Transfer-Encoding: base64
+C:
+C: QUJD
+C: --course-part--
+C: .
+S: 250 Queued
+~~~
+
+QUJD 表达二进制字节 41、42、43，读到 MIME 部分后还原为 ABC。每 3 字节的 Base64 主体占 4 个 ASCII 字符，末组可能填充；再算首部和换行，带附件的邮件线上长度会增加。每个 MIME 部分的 Content-Type 告诉阅读者如何解释字节，Content-Transfer-Encoding 告诉阅读者如何还原传递形式。SMTP 把这段邮件内容送给接收服务器，邮箱客户端随后解码和展示。对方延迟或存储服务出错时，投递队列的重试机制与收件人是否登录邮箱是两个事件。
 
 ## 10. POP3、IMAP 与 Webmail
 
