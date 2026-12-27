@@ -14,7 +14,7 @@
       "bytes": 4098668,
       "sha256": "6337558fc4a44d51a084997d70430e9f2ce64bd2d28f5e52db5312c2efa9a6ff",
       "slides": 87,
-      "chapter": "09-网络层-路由技术.md",
+      "chapter": "13-网络层-路由技术.md",
       "changes": [
         "Slide 9 shortest-path tree wording revised; distinguish sink and source trees.",
         "Slide 75 shortest paths changed from requirement to aspiration; fixed per-group tree summary removed.",
@@ -30,7 +30,7 @@
       "bytes": 2892759,
       "sha256": "9a28b2698ed3414bf2d0404f4c263e9103e19a0805d0b0dd1a71bf722de13526",
       "slides": 40,
-      "chapter": "10-网络层-软件定义网络SDN.md",
+      "chapter": "14-网络层-软件定义网络SDN.md",
       "coverage": "Read all slide and note text; visually inspected slides 12,23,26,28,30,34,35,39; retained 12,23,26,28,30 as essential figures. Consolidated repeated slides. Auxiliary TE equations explicitly labeled as derivation.",
       "images": [
         {

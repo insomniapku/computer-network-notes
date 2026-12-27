@@ -11,7 +11,7 @@
   "target_repository": "insomniapku/computer-network-notes",
   "target_branch": "main",
   "baseline_commit": "a77875e5e06417663c13ad653961320b1f4fb1dd",
-  "chapter": "09-网络层-路由技术.md",
+  "chapter": "13-网络层-路由技术.md",
   "images": [
     {
       "path": "assets/network-routing/slide-8.png",

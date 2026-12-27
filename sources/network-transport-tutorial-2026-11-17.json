@@ -164,7 +164,7 @@
           "source_slide": 53
         }
       ],
-      "note_path": "13-传输层-新型拥塞控制.md",
+      "note_path": "09-传输层-新型拥塞控制.md",
       "prepared_note_sha256": "993eca755f537f451a9dc538646740672acc1947eda81ccbf9486f34389c732e",
       "published_note_sha256": "a3bc6736ad49658d6047187868e6aacb041343402b0c5af86884db37b3c434dc",
       "published_note_bytes": 16231,
@@ -267,7 +267,7 @@
           "source_slide": 30
         }
       ],
-      "note_path": "14-传输层-新型传输层协议.md",
+      "note_path": "10-传输层-新型传输层协议.md",
       "prepared_note_sha256": "815fe44bfa0c7083a80cf46cc29e0ddfa102e144e11ec98f97b81d5fe62ffdb9",
       "published_note_sha256": "3d74f9743dd7ad289af9b12031294abc8d78a0fb390dbe5cb946c18a78e8a27b",
       "published_note_bytes": 15752,
@@ -298,7 +298,7 @@
     ],
     "notes": [
       {
-        "note_path": "习题课-01-Socket编程.md",
+        "note_path": "05-习题课-Socket编程.md",
         "prepared_note_sha256": "7db607c5ec460fc491671143717770f2803e1843566f36344040f741034ef4f3",
         "published_note_sha256": "194476cc6b09b0cefc2457cf260954e023437805218a092bbb95172895a95611",
         "published_note_bytes": 16220,
